@@ -41,6 +41,8 @@ Given a bam file from aligned reads (using minimap2), perform isoform discovery 
 
 When using LRAA with single cell data, it's required that the cell barcodes and UMIs are encoded as 'CB' and 'XM' annotations, respectively, in the minimap2 aligned bam file.
 
+>Single cell analysis support is being revamped. Check back soon for updates.
+
 Run LRAA in (pseudo)bulk mode (only current execution mode). Once LRAA completes, one of the output files will be a '*.tracking' file that includes read assignments and incorporates the cell barcode and UMI tags.
 
 To construct a cell-by-transcript expression matrix, run the included script:
