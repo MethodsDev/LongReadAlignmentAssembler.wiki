@@ -66,6 +66,36 @@ Optionally - to incorporate reference annotation gene symbols into the gene and 
 The resulting sparse matrix can be used with tools such as [Seurat](https://satijalab.org/seurat/) for single cell analyses.
 
 
-## LRAA is available on Dockstore
+## Cloud computing (Terra, DNA-Nexus, etc.): LRAA is available on Dockstore
 
 Find LRAA on Dockstore [here](https://dockstore.org/workflows/github.com/MethodsDev/LongReadAlignmentAssembler/LRAA:main?tab=info).
+
+## Maximizing parallel execution 
+
+Running LRAA directly as shown above can be time-consuming (hours to over a day depending on how large the data set is), as it runs through every chromosome (and top and bottom strand of each chromosome) separately and sequentially. 
+
+The cloud computing or local execution can be sped up by running each chromosome-based LRAA assembly in parallel, and this is done through the [LRAA WDL workflow](https://github.com/MethodsDev/LongReadAlignmentAssembler/blob/main/WDL/LRAA.wdl) and specifying the main_chromosomes parameter with the list of chromosomes to scatter LRAA computes across.  An example input json file for doing reference-guided isoform construction might look like so:
+
+```
+    {
+
+    "LRAA_wf.sample_id" : "sample_id",
+    "LRAA_wf.inputBAM" : "minimap2.bam",
+    "LRAA_wf.annot_gtf" : "Gencode.gtf",
+    "LRAA_wf.referenceGenome" : "GRCh38.genome.fa",
+        
+    "LRAA_wf.main_chromosomes" : "chr1 chr2 chr3 chr4 chr5 chr6 chr7 chr8 chr9 chr10 chr11 chr12 chr13 chr14 chr15 chr16 chr17 chr18 chr19 chr20 chr21 chr22 chrX chrY chrM"
+        
+
+  }
+
+```
+
+If running locally, [miniwdl](https://miniwdl.readthedocs.io/en/latest/) could be used like so:
+
+```
+    miniwdl run LRAA.wdl -i input.json 
+
+```
+
+>a robust alternative to miniwdl is [cromwell](https://github.com/broadinstitute/cromwell)
