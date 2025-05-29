@@ -1,2 +1,3 @@
 LRAA includes a SQANTI-like isoform structure comparative analysis utility for comparing aligned reads or reconstructed transcripts to a reference isoform structure database (such as using GENCODE annotations for the human transcriptome).
 
+<img src="https://github.com/MethodsDev/LongReadAlignmentAssembler/blob/devel/testing/read_to_isoform_class_assignments/docs/SQANTI-like_cats.png" alt="SQANTI-like categories illustration" width=800/>
