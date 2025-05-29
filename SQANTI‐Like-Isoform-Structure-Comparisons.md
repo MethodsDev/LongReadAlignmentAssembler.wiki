@@ -12,4 +12,16 @@ To capture category assignments for individual reads, run the following:
 
 ```
 
+Outputs include:
+
+-  ${output_prefix}.iso_cats.tsv.gz : every read name and SQANTI3-like category assignment.
+-  ${output_prefix}.iso_cats.summary_counts.tsv.gz : totals for read counts according to each category
+-  ${output_prefix}.iso_cats.bam : annotations included in the bam file:  CL:Z:${SQANTI3-like_category} CI:Z:${isoform_ids_comma_delim}
+-  ${output_prefix}.iso_cats.summary_counts.pdf : plots summarizing the counts according to multi-exon and single-exon read categories.
+
+An example ${output_prefix}.iso_cats.summary_counts.pdf is shown below:
+
+<img src="https://github.com/MethodsDev/LongReadAlignmentAssembler/blob/devel/testing/read_to_isoform_class_assignments/docs/SQANTI3-like_sample_summary.png" alt="iso_cats.summary_counts.pdf" width=800 />
+
+
 
