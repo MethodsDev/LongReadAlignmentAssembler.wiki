@@ -8,7 +8,7 @@ LRAA has three modes, described below:
 - Reference-guided isoform detection and quantification
 - Isoform expression quantification only
 
-
+>LRAA also includes functionality to annotate reads or isoform structures according to SQANTI3-like categories. Visit [SQANTI‐Like-Isoform-Structure-Comparisons](SQANTI‐Like-Isoform-Structure-Comparisons) for details.
 
 ## Isoform Discovery
 
@@ -99,3 +99,5 @@ If running locally, [miniwdl](https://miniwdl.readthedocs.io/en/latest/) could b
 ```
 
 >a robust alternative to miniwdl is [cromwell](https://github.com/broadinstitute/cromwell)
+
+
