@@ -49,6 +49,10 @@ To construct a cell-by-transcript expression matrix, run the included script:
 
     util/sc/singlecell_tracking_to_sparse_matrix.R --tracking LRAA.tracking --output_prefix sample_name
 
+Alternatively, if you have run PacBio's 'isoseq bcstats', you can run the script that constructs a the filtered and raw cell-by-transcript expression similar to what CellRanger does, this using EmptyDroplet's approach. This script also has the option to produce QC plots and summary statistics and sequencing saturation for "real cells".
+
+  util/sc/singlecell_tracking_to_sparse_matrix_with_filter_and_qc_options.R --working_dir ./ --tracking LRAA.tracking --bstats_file bstats.output.tsv --sample_name my_precious_sample --create_filtered 1
+
 Optionally - to incorporate reference annotation gene symbols into the gene and isoform feature names, run the following:
 
      # use gffcompare to map LRAA isoform structures to GENCODE reference annotation structures
