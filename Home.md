@@ -1,6 +1,6 @@
 # LRAA - Long Read Alignment Assembler
 
-<img src="images/LRAA_logo_blue.png" width=800 alt="lraa logo" />
+<img src="images/LRAA_logo_blue.png" width=600 alt="lraa logo" />
 
 
 Isoform discovery and quantification based on long read isoform sequence alignments (PacBio or ONT). 
