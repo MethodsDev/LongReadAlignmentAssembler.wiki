@@ -81,7 +81,7 @@ This workflow involves:
 - LRAA-sc-cluster-guided: reference-guided isoform identification and quantification performed for each cell cluster separately, leveraging the LRAA-init isoforms as the guide.
 
 
-## Cloud computing (Terra, DNA-Nexus, etc.): LRAA is available on Dockstore
+# Cloud computing (Terra, DNA-Nexus, etc.): LRAA is available on Dockstore
 
 Find LRAA on Dockstore [here](https://dockstore.org/workflows/github.com/MethodsDev/LongReadAlignmentAssembler/LRAA:main?tab=info).
 The Docker image is available as: "us-central1-docker.pkg.dev/methods-dev-lab/lraa/lraa:latest"
