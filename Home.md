@@ -39,7 +39,7 @@ Given a bam file from aligned reads (using minimap2), perform isoform discovery 
 
 ## Isoform ID and/or Quant for single cell analyses
 
-When using LRAA with single cell data, default settings are that the cell barcodes and UMIs are encoded as 'CB' and 'XM' annotations, respectively, in the minimap2 aligned bam file. Use --cell_barcode_tag and --read_umi_tag to modify these settings.
+When using LRAA with single cell data, default settings are that the cell barcodes and UMIs are encoded as 'CB' and 'XM' annotations, respectively, in the minimap2 aligned bam file. Use '--cell_barcode_tag' and '--read_umi_tag' to modify these settings.
 
 
 ### Simple pseudobulk-based single cell workflow
@@ -69,6 +69,16 @@ Optionally - to incorporate reference annotation gene symbols into the gene and 
 
 
 The resulting sparse matrix can be used with tools such as [Seurat](https://satijalab.org/seurat/) for single cell analyses. An R notebook that uses Seurat for filtering cells, defining cell clusters, annotating cell types, and performing cell expression analyses is available [here](https://github.com/MethodsDev/LongReadAlignmentAssembler/blob/main/util/sc/notebook_templates/Seurat_get_cell_clusters.Rmd).
+
+### More Comprehensive Cell-cluster-based Isoform Identification and Quantification
+
+A more thorough single cell based LRAA workflow for single cell data is available as a WDL workflow [here: LRAA-singlecell.wdl](https://dockstore.org/workflows/github.com/MethodsDev/LongReadAlignmentAssembler/LRAA-singlecell:main?tab=info).
+
+This workflow involves:
+
+- LRAA-init: initial pseudobulk-based reference-guided or de novo isoform identification.
+- defining cell clusters based on computed cellular gene expression
+- LRAA-sc-cluster-guided: reference-guided isoform identification and quantification performed for each cell cluster separately, leveraging the LRAA-init isoforms as the guide.
 
 
 ## Cloud computing (Terra, DNA-Nexus, etc.): LRAA is available on Dockstore
