@@ -87,9 +87,9 @@ This workflow involves:
 
 LRAA run on each chromosome and strand (+/-) combination independently. LRAA has several options for parallelization and your choice will depend largely on the hardware that you have available. 
 
-By default (beginning with LRAA-v0.10.0), the --CPU parameter determines the number of chromosome/strand combinations to be run in parallel. Note that on average with a typical PacBio IsoSeq data set, LRAA uses ~4G RAM per chromosome/strand combination being executed. If you have 32G RAM available on your machine, a conservative --CPU 7 should be fine.
+By default (beginning with LRAA-v0.10.0), the --num_parallel_contigs parameter determines the number of chromosome/strand combinations to be run in parallel. Note that on average with a typical PacBio IsoSeq data set, LRAA uses ~4G RAM per chromosome/strand combination being executed. If you have 32G RAM available on your machine, a conservative --num_parallel_contigs 7 should be fine. To make use of additional multithreading per contig, you can set --num_threads_per_worker (default 1) which will enable additional multithreading within each contig/strand job.
 
-If RAM is limited, you can run LRAA with --no_parallelize_contigs but still leverage the --CPU parameter, in which case each chromosome/strand combination will be run sequentially but a maximum of --CPU read clusters will be assembled simultaneously.
+If RAM is limited, you can run LRAA with --no_parallelize_contigs but still leverage the --num_threads_per_worker parameter, in which case each chromosome/strand combination will be run sequentially but a maximum of --num_threads_per_worker read clusters will be assembled simultaneously.
 
 
 ## Cloud computing (Terra, DNA-Nexus, etc.): LRAA is available on Dockstore
