@@ -80,9 +80,6 @@ This workflow involves:
 - defining cell clusters based on computed cellular gene expression
 - LRAA-sc-cluster-guided: reference-guided isoform identification and quantification performed for each cell cluster separately, leveraging the LRAA-init isoforms as the guide.
 
-
-
-
 # Maximizing parallel execution 
 
 LRAA run on each chromosome and strand (+/-) combination independently. LRAA has several options for parallelization and your choice will depend largely on the hardware that you have available. 
@@ -124,3 +121,8 @@ If running locally, [miniwdl](https://miniwdl.readthedocs.io/en/latest/) could b
 >a robust alternative to miniwdl is [cromwell](https://github.com/broadinstitute/cromwell)
 
 
+# Other notable LRAA runtime options or behaviours
+
+
+
+- The mitochondrial transcriptome: LRAA is focused on identifying and quantifying eukaryotic nuclear genome isoforms.  Transcription that occurs in the mitochondria is very different and, by default, LRAA will not attempt to do novel isoform identification on the mitochondrial genome.  This is set via the --oversimplify parameter (default: "chrM,M"). What happens here is that, given a reference guide annotation, LRAA will simply assign reads to the known mitochondrial transcripts.  If a reference annotation is not provided (full de novo discovery), LRAA will create placeholder transcripts that correspond to the +/- strands of the mitochondrial genome and report the number of reads that map to it.  We use these data to inform fraction of mitochondrial transcripts in a sample or in a cell for single cell data.
