@@ -80,7 +80,7 @@ Optionally, to incorporate reference annotation gene symbols into the gene and i
      # use gffcompare to map LRAA isoform structures to GENCODE reference annotation structures
      gffcompare -r GENCODE_ref_annot.gtf LRAA.gtf 
 
-     # update the LRAA gene symbols
+     # update the LRAA gene symbols (use the empty droplet filtered matrices if you have them)
      util/sc/incorporate_gene_symbols_in_sc_features.py \
            --LRAA_gtf LRAA.gtf  --ref_gtf GENCODE_ref_annot.gtf \
            --gffcompare_tracking gffcmp.tracking \
@@ -91,6 +91,21 @@ Optionally, to incorporate reference annotation gene symbols into the gene and i
 
 The resulting sparse matrix can be used with tools such as [Seurat](https://satijalab.org/seurat/) for single cell analyses. An R notebook that uses Seurat for filtering cells, defining cell clusters, annotating cell types, and performing cell expression analyses is available [here](https://github.com/MethodsDev/LongReadAlignmentAssembler/blob/main/util/sc/notebook_templates/Seurat_get_cell_clusters.Rmd).
 
+## Cell-type annotations
+
+For cell type annotations, we recommend [Cellarium's Cell Annotation Service](https://cellarium.ai/tool/cellarium-cell-annotation-service-cas/) and have integrated support for using it within the LRAA software package. We run it via a docker image.
+
+To use CAS, you need to sign up and get an API token (all free).
+
+Once you have your CAS API token, you can run the following, giving your gene-symbol annotated gene-level sparse matrix as input:
+
+    docker run --rm -it -v `pwd`:/data \
+         us-central1-docker.pkg.dev/methods-dev-lab/lraa/cas \
+         --matrix-dir /data/sample_name-with_gene_symbols^gene-sparseM \
+         --api-token ${PRIVATE_TOKEN} \
+         --output-prefix /data/cas.annotations.out
+
+This submits your gene sparse matrix to the CAS server and downloads the cell type annotations, writing them to the 'cas.annotations.out' file.
 
 # Maximizing parallel execution 
 
