@@ -21,15 +21,15 @@ Prep the data for analysis of differential isoform usage. This computes cell-clu
 
 The above cell_clusters.tsv file is formatted like so:
 
-  x
-  AAACAACGACAGTCTA        3
-  AAACACCTGCTTCCAC        0
-  AAACACCTGGAGGAGG        5
-  AAACACCTGGTACCTA        4
-  AAACACCTGTCTGGCG        2
-  AAACACGCTAACCTAC        6
-  AAACACGCTACAAAGT        11
-  ...
+    x
+    AAACAACGACAGTCTA        3
+    AAACACCTGCTTCCAC        0
+    AAACACCTGGAGGAGG        5
+    AAACACCTGGTACCTA        4
+    AAACACCTGTCTGGCG        2
+    AAACACGCTAACCTAC        6
+    AAACACGCTACAAAGT        11
+    ...
 
 with just cell barcode and cluster ID. The header line just has a single 'x' - it's an R thing.
 
