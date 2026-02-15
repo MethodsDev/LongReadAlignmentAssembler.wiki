@@ -77,6 +77,8 @@ Optionally, remove empty droplets using DropletUtils emptyDrops via this script:
          --splice_pattern_output_dir splice_pattern-sparseM-filtered \
          --fdr_threshold 0.01
 
+
+<a id="incorporate-gene-symbols"></a>
 #### [Optional] Incorporate gene symbols into sparse matrices and GTF files
 
 Optionally, to incorporate reference annotation gene symbols into the gene and isoform feature names, run the following:
