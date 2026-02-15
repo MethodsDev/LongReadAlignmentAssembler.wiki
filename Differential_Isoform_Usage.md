@@ -37,16 +37,16 @@ The 'LRAA.gene_transcript_splicehashcode.withGeneSymbols.tsv' file was generated
 
 Now, test for differential isoform usage:
 
-   util/sc/diff_iso_usage/sc_pseudobulk_test_isoform_DiffUsage.py \
-      --resources_dir LRAA.sc^splice_pattern-sparseM.resources \
-      --top_isoforms_each 1 \
-      --min_delta_pi 0.1 \
-      --reciprocal_delta_pi \
-      --ignore_unspliced \
-      --min_cell_fraction 0.05 \
-      --splice_hashcode_id_mappings ../data/PBMCs_pbio.gene_transcript_splicehashcode.withGeneSymbols.tsv   \
-      --output_prefix LRAA.sc^splice_pattern.top_only_w_recip_delta_pi.minCF0.05 \
-      --CPU 11 
+      util/sc/diff_iso_usage/sc_pseudobulk_test_isoform_DiffUsage.py \
+          --resources_dir LRAA.sc^splice_pattern-sparseM.resources \
+          --top_isoforms_each 1 \
+          --min_delta_pi 0.1 \
+          --reciprocal_delta_pi \
+          --ignore_unspliced \
+          --min_cell_fraction 0.05 \
+          --splice_hashcode_id_mappings ../data/PBMCs_pbio.gene_transcript_splicehashcode.withGeneSymbols.tsv   \
+          --output_prefix LRAA.sc^splice_pattern.top_only_w_recip_delta_pi.minCF0.05 \
+          --CPU 11 
 
 >grouping happens by the gene_id by default. Include '--group_by_feature gene_symbol' to group by the annotated gene symbol instead.
 
