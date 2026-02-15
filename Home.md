@@ -39,6 +39,9 @@ Given a bam file from aligned reads (using minimap2), perform isoform discovery 
 
 # Isoform ID and/or Quant for single cell analyses
 
+<img src="images/LRAA_single_cell_workflow.png" alt="LRAA_single_cell_workflow" width=600 />
+
+
 When using LRAA with single cell data, default settings are that the cell barcodes and UMIs are encoded as 'CB' and 'XM' annotations, respectively, in the minimap2 aligned bam file. Use '--cell_barcode_tag' and '--read_umi_tag' to modify these settings.
 
 
