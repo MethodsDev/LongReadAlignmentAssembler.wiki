@@ -83,5 +83,17 @@ Now test for differential isoform usage:
 
 The above tests for all cases of dominant isoform switiching between cell clusters. For cases where the isoforms are differentially spliced, this test is less powerful than the one at top where splice patterns are first collapsed and counts are aggregated according to splice patterns, so use that instead for splice pattern switching.  To identify cases where the isoform switching involves identical splice patterns but alternative TSS or TES usage, explore those examples in the output where both isoforms have identical splice pattern hash codes assigned.
 
+# Visualizing best examples
+
+We have a Rmd notebook that shows how we explore the results generated here including various plots for visualization differences: [sc_diff_SplicePattern_usage_analysis.Rmd](https://github.com/MethodsDev/LongReadAlignmentAssembler/blob/main/util/sc/notebook_templates/sc_diff_SplicePattern_usage_analysis.Rmd)
+
+Note, additional segmented gtf files are needed to generate some of the visualizations.  You can generate the segmented gtfs for the isoforms and splice pattern collapsed gtfs using:
+
+    util/segment_LRAA_GTF_by_shared_exon_intervals.py  \
+          --gtf LRAA.withGeneSymbols.gtf \
+          --output_gtf LRAA.withGeneSymbols.segmented.gtf
+
+Just run that on each of the gtf files that have been annotated with gene symbols earlier.
+
 
 
