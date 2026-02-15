@@ -33,7 +33,7 @@ The above cell_clusters.tsv file is formatted like so:
 
 with just cell barcode and cluster ID. The header line just has a single 'x' - it's an R thing.
 
-The 'LRAA.gene_transcript_splicehashcode.withGeneSymbols.tsv' file was generated earlier as part of process involving [gene symbol integration for the sparse matrices](https://github.com/MethodsDev/LongReadAlignmentAssembler/wiki#incorporate-gene-symbols).
+The 'LRAA.gene_transcript_splicehashcode.withGeneSymbols.tsv' file was generated earlier as part of process involving [gene symbol integration for the sparse matrices](https://github.com/MethodsDev/LongReadAlignmentAssembler/wiki#incorporate-gene-symbols) (scroll towards the bottom).
 
 Now, test for differential isoform usage:
 
