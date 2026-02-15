@@ -107,6 +107,8 @@ Once you have your CAS API token, you can run the following, giving your gene-sy
 
 This submits your gene sparse matrix to the CAS server and downloads the cell type annotations, writing them to the 'cas.annotations.out' file.
 
+>The LRAA suite includes support for [Differential Isoform Usage](Differential_Isoform_Usage) based on splice patterns or alternative transcriptional starts or polyadenylation.
+
 # Maximizing parallel execution 
 
 LRAA run on each chromosome and strand (+/-) combination independently. LRAA has several options for parallelization and your choice will depend largely on the hardware that you have available. 
