@@ -158,6 +158,9 @@ If running locally, [miniwdl](https://miniwdl.readthedocs.io/en/latest/) could b
 
 # Other notable LRAA runtime options or behaviours
 
-
-
 - The mitochondrial transcriptome: LRAA is focused on identifying and quantifying eukaryotic nuclear genome isoforms.  Transcription that occurs in the mitochondria is very different and, by default, LRAA will not attempt to do novel isoform identification on the mitochondrial genome.  This is set via the --oversimplify parameter (default: "chrM,M"). What happens here is that, given a reference guide annotation, LRAA will simply assign reads to the known mitochondrial transcripts.  If a reference annotation is not provided (full de novo discovery), LRAA will create placeholder transcripts that correspond to the +/- strands of the mitochondrial genome and report the number of reads that map to it.  We use these data to inform fraction of mitochondrial transcripts in a sample or in a cell for single cell data.
+
+
+# Reference
+
+Accurate strand-specific long-read transcript isoform discovery and quantification at bulk, single-cell, and single-nucleus resolution. Yu, Georgescu, ..., Haas, and Al'Khafaji. 2026. [Preprint on BioRxiv](https://www.biorxiv.org/content/10.64898/2026.02.12.705617v1)
