@@ -25,39 +25,57 @@ Given a bam file from aligned reads (using minimap2), perform isoform discovery 
 
 ### Reference Annotation-guided Isoform Discovery (and quantification)
 
-    LRAA --genome genome.fasta --bam aligned_IsoSeq.mm2.bam --gtf reference_annotation.gtf --HiFi
+    LRAA --genome genome.fasta --bam aligned_IsoSeq.mm2.bam --gtf reference_annotation.gtf --HiFi --num_parallel_contigs 4
 
 >Note that input reference annotations not found with evidence of expression are excluded from the output. Also, reference annotation structures may be extended if evidence supports alternative TSS or PolyA sites. Transcript identifiers will all be reassigned. Use GFFcompare to the reference to determine relationships to the input ref annotations.
 
 
 ## Isoform Quantification Only
 
-    LRAA --genome genome.fasta --bam aligned_IsoSeq.mm2.bam --gtf target_isoforms.gtf --quant_only --HiFi
+    LRAA --genome genome.fasta --bam aligned_IsoSeq.mm2.bam --gtf target_isoforms.gtf --quant_only --HiFi --num_parallel_contigs 4
 
 >No novel isoform detection is performed. All original gene_id and transcript_ids are retained in the final output, including those with no evidence of expression (0 reads and 0 TPM).
     
 
 # Isoform ID and/or Quant for single cell analyses
 
-<img src="images/LRAA_single_cell_workflow.png" alt="LRAA_single_cell_workflow" width=600 />
-
-
 When using LRAA with single cell data, default settings are that the cell barcodes and UMIs are encoded as 'CB' and 'XM' annotations, respectively, in the minimap2 aligned bam file. Use '--cell_barcode_tag' and '--read_umi_tag' to modify these settings.
 
+The most rigorous execution of LRAA on single cell data involves the cell-cluster-guided approach illustrated below.
 
-## Option 1: Simple pseudobulk-based single cell workflow
+<img src="images/LRAA_single_cell_workflow.png" alt="LRAA_single_cell_workflow" width=600 />
 
-Run LRAA in (pseudo)bulk mode (only current execution mode). Once LRAA completes, one of the output files will be a '*.tracking' file that includes read assignments and incorporates the cell barcode and UMI tags.
+This involves LRAA running in a cascade of executions that first involves processing all reads as a pseudobulk, defining cell clusters based on automated cell clustering, and then rerunning LRAA separately on each set of cell clusters followed by integration and cell-cluster-specific expression quantification. This 'cluster-guided' approach is orchestrated in this WDL workflow: [[LRAA-singlecell.wdl](https://dockstore.org/workflows/github.com/MethodsDev/LongReadAlignmentAssembler/LRAA-singlecell:main?tab=info). An example config for this workflow is available: [LRAA-singlecell.inputs.json](https://github.com/MethodsDev/LongReadAlignmentAssembler/blob/devel/WDL/example_inputs/LRAA-singlecell.inputs.json).  The cluster-guided single cell workflow is indicated here via the config setting {"LRAA_singlecell_wf.single_cell_pipe_mode":"cluster-guided"}
+
+This workflow is most efficiently run on a cloud platform such as [Terra](https://terra.bio/).  You can instead run it locally using 'miniwdl run /path/to/LRAA-singlecell.wdl -i /path/to/LRAA-singlecell.inputs.json' using a sufficiently powerful machine. Given the complexity of the workflow, it can take a while to run and complete (hours to over a day).
+
+### Simpler 'Basic' single-cell LRAA workflow
+
+The above cluster-guided workflow is optimal for capturing isoforms expressed uniquely by certain cell clusters, especially if the signal for those isoforms gets drowned out in the full pseudobulk context. However, the basic execution of the LRAA single-cell workflow can still prove useful for isoforms that are sufficiently represented in the pseudobulk context (min 1% gene-level pseudobulk isoform fraction). Basic mode is many times faster and involves just a single execution of LRAA, skipping the cluster-guided (orange part in above figure) but still providing isoform structures and single cell expression matrices as output. Enable 'basic' mode by setting configuration: {"LRAA_singlecell_wf.single_cell_pipe_mode":"basic"}
+
+
+### 'Basic' mode without using WDL - the more manual approach
+
+Simply run LRAA with the single cell minimap2-aligned bam file (LRAA execution runs in pseudobulk mode). Once LRAA completes, one of the output files will be a '*.tracking' file that includes read assignments and incorporates the cell barcode and UMI tags.
 
 To construct a cell-by-transcript expression matrix, run the included script:
 
     util/sc/singlecell_tracking_to_sparse_matrix.py --tracking LRAA.tracking --output_prefix sample_name
 
-Alternatively, if you have run PacBio's 'isoseq bcstats', you can run the script that constructs a filtered and raw cell-by-transcript expression similar to what CellRanger does, this using EmptyDroplet's approach. This script also has the option to produce QC plots, summary statistics and sequencing saturation for the "real cells" similar to CellRangers out.
+This will create the separate gene, isoform-level, and splice-pattern-level sparse matrices.
 
-    util/sc/singlecell_tracking_to_sparse_matrix_with_filter_and_qc_options.R --working_dir ./ --tracking LRAA.tracking --bstats_file bstats.output.tsv --sample_name my_precious_sample --create_filtered 1
+Optionally, remove empty droplets using DropletUtils emptyDrops via this script:
 
-Optionally - to incorporate reference annotation gene symbols into the gene and isoform feature names, run the following:
+    util/sc/filter_good_cells.R \
+         --matrix_dir gene-sparseM-input \
+         --output_dir gene-sparseM-filtered \
+         --isoform_matrix_dir isoform-sparseM-input \
+         --isoform_output_dir isoform-sparseM-filtered \
+         --splice_pattern_matrix_dir splice_pattern-sparseM-input \
+         --splice_pattern_output_dir splice_pattern-sparseM-filtered \
+         --fdr_threshold 0.01
+
+Optionally, to incorporate reference annotation gene symbols into the gene and isoform feature names, run the following:
 
      # use gffcompare to map LRAA isoform structures to GENCODE reference annotation structures
      gffcompare -r GENCODE_ref_annot.gtf LRAA.gtf 
@@ -65,23 +83,14 @@ Optionally - to incorporate reference annotation gene symbols into the gene and 
      # update the LRAA gene symbols
      util/sc/incorporate_gene_symbols_in_sc_features.py \
            --LRAA_gtf LRAA.gtf  --ref_gtf GENCODE_ref_annot.gtf \
-        --gffcompare_tracking gffcmp.tracking \
-        --sparseM_dirs 'sample_name^gene-sparseM' 'sample_name^isoform-sparseM'
+           --gffcompare_tracking gffcmp.tracking \
+           --sparseM_dirs 'sample_name^gene-sparseM' 'sample_name^isoform-sparseM' 
 
      # Note, the above will also generate a new GTF file "*.updated.gtf" that will include the revised gene and transcript identifiers.
 
 
 The resulting sparse matrix can be used with tools such as [Seurat](https://satijalab.org/seurat/) for single cell analyses. An R notebook that uses Seurat for filtering cells, defining cell clusters, annotating cell types, and performing cell expression analyses is available [here](https://github.com/MethodsDev/LongReadAlignmentAssembler/blob/main/util/sc/notebook_templates/Seurat_get_cell_clusters.Rmd).
 
-## Option 2: More Comprehensive Cell-cluster-based Isoform Identification and Quantification
-
-A more thorough single cell based LRAA workflow for single cell data is available as a WDL workflow [here: LRAA-singlecell.wdl](https://dockstore.org/workflows/github.com/MethodsDev/LongReadAlignmentAssembler/LRAA-singlecell:main?tab=info).
-
-This workflow involves:
-
-- LRAA-init: initial pseudobulk-based reference-guided or de novo isoform identification.
-- defining cell clusters based on computed cellular gene expression
-- LRAA-sc-cluster-guided: reference-guided isoform identification and quantification performed for each cell cluster separately, leveraging the LRAA-init isoforms as the guide.
 
 # Maximizing parallel execution 
 
