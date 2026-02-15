@@ -64,6 +64,8 @@ To construct a cell-by-transcript expression matrix, run the included script:
 
 This will create the separate gene, isoform-level, and splice-pattern-level sparse matrices.
 
+#### [Optional] filter out empty droplets
+
 Optionally, remove empty droplets using DropletUtils emptyDrops via this script:
 
     util/sc/filter_good_cells.R \
@@ -74,6 +76,8 @@ Optionally, remove empty droplets using DropletUtils emptyDrops via this script:
          --splice_pattern_matrix_dir splice_pattern-sparseM-input \
          --splice_pattern_output_dir splice_pattern-sparseM-filtered \
          --fdr_threshold 0.01
+
+#### [Optional] Incorporate gene symbols into sparse matrices and GTF files
 
 Optionally, to incorporate reference annotation gene symbols into the gene and isoform feature names, run the following:
 
