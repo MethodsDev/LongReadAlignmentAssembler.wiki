@@ -161,6 +161,19 @@ If running locally, [miniwdl](https://miniwdl.readthedocs.io/en/latest/) could b
 - The mitochondrial transcriptome: LRAA is focused on identifying and quantifying eukaryotic nuclear genome isoforms.  Transcription that occurs in the mitochondria is very different and, by default, LRAA will not attempt to do novel isoform identification on the mitochondrial genome.  This is set via the --oversimplify parameter (default: "chrM,M"). What happens here is that, given a reference guide annotation, LRAA will simply assign reads to the known mitochondrial transcripts.  If a reference annotation is not provided (full de novo discovery), LRAA will create placeholder transcripts that correspond to the +/- strands of the mitochondrial genome and report the number of reads that map to it.  We use these data to inform fraction of mitochondrial transcripts in a sample or in a cell for single cell data.
 
 
+# Miscellaneous
+
+## Consensus LRAA isoforms cross multiple samples
+
+You could run LRAA separately on each sample and then merge the resulting sample-specific GTFs via:
+
+    util/merge_LRAA_GTFs.py --genome genome.fasta --gtfs *.LRAA.gtf --output_gtf LRAA.MERGED.GTF  [--HiFi] 
+
+This will generate a new gtf file with new isoform identifiers and gene groupings. It will also provide a tracking file that describes which input isoforms were merged into the resulting merged isoform structures.  If you're using HiFi data, be sure to include the --HiFi parameter so that earlier-defined TSS and PolyA signals will be respected during the merge.
+
+Finally, you should rerun the original sample LRAA quantifications in --quant_only mode leveraging the new merged gtf file so that you'll have individual sample-level quantifications that correspond to this merged gtf.  If you are doing single cell analyses, be sure to run the quant-only in single cell mode and consider the cell-cluster-guided option.
+
+
 # Reference
 
 Accurate strand-specific long-read transcript isoform discovery and quantification at bulk, single-cell, and single-nucleus resolution. Yu, Georgescu, ..., Haas, and Al'Khafaji. 2026. [Preprint on BioRxiv](https://www.biorxiv.org/content/10.64898/2026.02.12.705617v1)
