@@ -167,9 +167,9 @@ If running locally, [miniwdl](https://miniwdl.readthedocs.io/en/latest/) could b
 
 You could run LRAA separately on each sample and then merge the resulting sample-specific GTFs via:
 
-    util/merge_LRAA_GTFs.py --genome genome.fasta --gtfs *.LRAA.gtf --output_gtf LRAA.MERGED.GTF  [--HiFi] 
+    util/merge_LRAA_GTFs.py --genome genome.fasta --gtf *.LRAA.gtf --output_gtf LRAA.MERGED.GTF  [--ignore_TSS_POLYA] 
 
-This will generate a new gtf file with new isoform identifiers and gene groupings. It will also provide a tracking file that describes which input isoforms were merged into the resulting merged isoform structures.  If you're using HiFi data, be sure to include the --HiFi parameter so that earlier-defined TSS and PolyA signals will be respected during the merge.
+This will generate a new gtf file with new isoform identifiers and gene groupings. It will also provide a tracking file that describes which input isoforms were merged into the resulting merged isoform structures.  By default (beginning with LRAA-v0.42.0), TSS and PolyA sites defined in the input GTFs are respected during the merge, for both HiFi and ONT data; the former --HiFi option has been removed. Use --ignore_TSS_POLYA to merge on intron structure alone, ignoring those TSS and PolyA annotations.
 
 Finally, you should rerun the original sample LRAA quantifications in --quant_only mode leveraging the new merged gtf file so that you'll have individual sample-level quantifications that correspond to this merged gtf.  If you are doing single cell analyses, be sure to run the quant-only in single cell mode and consider the cell-cluster-guided option.
 
