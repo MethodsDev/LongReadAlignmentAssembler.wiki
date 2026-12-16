@@ -2,7 +2,7 @@
 
 LRAA reports isoform structures, not proteins. To find the coding region of each isoform, LRAA includes an ORF prediction step built on [pyTransdecoder](https://github.com/TransDecoder/PyTransDecoder) (pyTD), the Python port of [TransDecoder](https://github.com/TransDecoder/TransDecoder). It works on any LRAA GTF: de novo, reference-guided, quant-only, or the final GTF of the single-cell workflow.
 
-> This page describes the pyTD version of the ORF pipeline, in LRAA releases after v0.54.0. Earlier releases (and the `lraa-orf` image they ship) ran TransDecoder v6, with other options and defaults.
+> This page describes the pyTD version of the ORF pipeline. It is on the LRAA `devel` branch now and will be in the next release; the `lraa-orf:latest` image already runs it. Earlier releases of the workflow and script ran TransDecoder v6, with other options and defaults (minimum length 100, every ORF per isoform, no start refinement).
 
 ## What it does
 
@@ -14,7 +14,7 @@ LRAA isoforms are stranded, so by default only the isoform's own strand is searc
 
 ## Running it on Terra or another WDL engine
 
-Use the workflow [LRAA-ORF-prediction](https://dockstore.org/workflows/github.com/MethodsDev/LongReadAlignmentAssembler/LRAA-ORF-prediction:main?tab=info) on Dockstore (`WDL/LRAA-ORF-prediction.wdl`). It runs in the `us-central1-docker.pkg.dev/methods-dev-lab/lraa/lraa-orf` image, which has pyTD, gffread, diamond, blastp and hmmer.
+Use the workflow [WDL/LRAA-ORF-prediction.wdl](https://github.com/MethodsDev/LongReadAlignmentAssembler/blob/devel/WDL/LRAA-ORF-prediction.wdl), also on Dockstore as [LRAA-ORF-prediction](https://dockstore.org/workflows/github.com/MethodsDev/LongReadAlignmentAssembler/LRAA-ORF-prediction?tab=info). Until the next release, choose the `devel` version there: the `main` version still has the TransDecoder-era inputs. It runs in the `us-central1-docker.pkg.dev/methods-dev-lab/lraa/lraa-orf` image, which has pyTD, gffread, diamond, blastp and hmmer.
 
 Required inputs:
 
