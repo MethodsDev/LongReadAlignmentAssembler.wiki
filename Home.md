@@ -163,6 +163,10 @@ If running locally, [miniwdl](https://miniwdl.readthedocs.io/en/latest/) could b
 
 # Miscellaneous
 
+## Predicting coding regions (ORFs) in LRAA isoforms
+
+To predict the protein-coding region of each LRAA isoform, with pyTransdecoder, see [ORF prediction](ORF-Prediction).
+
 ## Consensus LRAA isoforms cross multiple samples
 
 You could run LRAA separately on each sample and then merge the resulting sample-specific GTFs via:
