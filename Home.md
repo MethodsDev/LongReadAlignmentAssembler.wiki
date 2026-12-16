@@ -43,7 +43,7 @@ When using LRAA with single cell data, default settings are that the cell barcod
 
 The most rigorous execution of LRAA on single cell data involves the cell-cluster-guided approach illustrated below.
 
-<img src="images/LRAA_single_cell_workflow.png" alt="LRAA_single_cell_workflow" width=600 />
+<img src="images/LRAA_single_cell_workflow.png" alt="LRAA_single_cell_workflow" width=900 />
 
 This involves LRAA running in a cascade of executions: it first processes all reads as one pseudobulk, then defines cell clusters by automated clustering, then reruns isoform discovery separately on the reads of each cell cluster (each run guided by the pooled isoforms), and merges the per-cluster isoforms with the pooled ones. A final quantification of all cells together against the merged isoforms gives the single-cell expression matrices, and summing each cluster's cells gives the per-cluster pseudobulk expression. This 'cluster-guided' approach is orchestrated in this WDL workflow: [LRAA-singlecell.wdl](https://dockstore.org/workflows/github.com/MethodsDev/LongReadAlignmentAssembler/LRAA-singlecell:main?tab=info). An example config for this workflow is available: [LRAA-singlecell.inputs.json](https://github.com/MethodsDev/LongReadAlignmentAssembler/blob/devel/WDL/example_inputs/LRAA-singlecell.inputs.json).  The cluster-guided single cell workflow is indicated here via the config setting {"LRAA_singlecell_wf.single_cell_pipe_mode":"cluster-guided"}
 

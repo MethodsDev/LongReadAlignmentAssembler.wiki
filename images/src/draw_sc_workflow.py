@@ -10,7 +10,7 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else "LRAA_single_cell_workflow.png"
 
 ORANGE = "#F2CDA0"
 EDGE = "#3a3f4b"
-FS = 11
+FS = 13.5
 
 fig = plt.figure(figsize=(15, 12), dpi=150)
 ax = fig.add_axes([0, 0, 1, 1])
@@ -53,7 +53,7 @@ def bot(b):
 
 
 # ---------------- left column: the whole workflow ----------------
-LX, LW = 21, 34
+LX, LW = 21, 39
 L = []
 L.append(box(LX, 112, LW, 6, "Cell-barcoded, aligned long reads\n(CB / UMI tags in the BAM)"))
 L.append(box(LX, 99, LW, 6, "LRAA isoform ID and quant,\nall cells pooled (pseudobulk)"))
