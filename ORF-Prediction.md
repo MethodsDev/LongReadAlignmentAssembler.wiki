@@ -2,8 +2,6 @@
 
 LRAA reports isoform structures, not proteins. To find the coding region of each isoform, LRAA includes an ORF prediction step built on [pyTransdecoder](https://github.com/TransDecoder/PyTransDecoder) (pyTD), the Python port of [TransDecoder](https://github.com/TransDecoder/TransDecoder). It works on any LRAA GTF: de novo, reference-guided, quant-only, or the final GTF of the single-cell workflow.
 
-> This page describes the pyTD version of the ORF pipeline. It is on the LRAA `devel` branch now and will be in the next release; the `lraa-orf:latest` image already runs it. Earlier releases of the workflow and script ran TransDecoder v6, with other options and defaults (minimum length 100, every ORF per isoform, no start refinement).
-
 ## What it does
 
 1. **Isoform sequences.** `gffread` writes the spliced sequence of each isoform in the GTF, oriented on the isoform's strand and named by its `transcript_id`.
